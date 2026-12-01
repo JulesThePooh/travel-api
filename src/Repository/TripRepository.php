@@ -43,4 +43,13 @@ class TripRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    function findBySearch($search): array {
+        return $this->createQueryBuilder('t')
+            ->select('t.title', 't.id')
+            ->where('t.title LIKE :search')
+            ->setParameter('search', $search.'%')
+            ->getQuery()
+            ->getResult();
+    }
 }

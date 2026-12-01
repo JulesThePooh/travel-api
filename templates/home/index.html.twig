@@ -3,10 +3,26 @@
 {% block title %}Mes voyages{% endblock %}
 
 {% block content %}
+
+
+
     <header class="mb-4">
         <h1 class="h2 mb-1">Salut {{ app.user.firstName }} ✈️</h1>
         <p class="text-secondary mb-0">Voici les voyages que tu organises ou auxquels tu participes.</p>
     </header>
+
+    <div class="row g-3 mb-5">
+        <button data-btn-destination class="btn btn-primary py-2">Random destination</button>
+        <p data-p-destination></p>
+    </div>
+
+    <div class="row g-3 mb-5">
+        <label for="input-search-trip"> Rechercher un trip !</label>
+        <input class="form-control" type="text" data-input-search-trip id="input-search-trip" placeholder="Paris">
+        <ul data-trip-list>
+
+        </ul>
+    </div>
 
     <div class="row g-3 mb-5">
         <div class="col-6 col-md-3">
