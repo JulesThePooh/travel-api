@@ -12,6 +12,19 @@ security:
         dev:
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
+        login: # 1. le login JSON
+            pattern: ^/api/login
+            stateless: true
+            json_login:
+                check_path: /api/login_check
+                username_path: email
+                password_path: password
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+        api: # 2. lit le JWT sur tout /api
+            pattern: ^/api
+            stateless: true
+            jwt: ~
         main:
             lazy: true
             provider: app_user_provider
@@ -28,7 +41,7 @@ security:
     # Note: Only the *first* matching rule is applied
     access_control:
         - { path: ^/(login|register)$, roles: PUBLIC_ACCESS }
-        - { path: ^/, roles: ROLE_USER }
+        - { path: ^/home, roles: ROLE_USER }
 
 when@test:
     security:

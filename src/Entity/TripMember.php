@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
 use App\Enum\TripMemberStatus;
 use App\Repository\TripMemberRepository;
 use Doctrine\DBAL\Types\Types;
@@ -14,6 +15,7 @@ use Doctrine\ORM\Mapping as ORM;
  */
 #[ORM\Entity(repositoryClass: TripMemberRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_TRIP_USER', fields: ['trip', 'user'])]
+#[ApiResource]
 class TripMember
 {
     #[ORM\Id]
